@@ -1,0 +1,26 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: BlanketRun - Winter Relief Matching Lambda
+
+Resources:
+  MatchingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: BlanketRun-Matching
+      Runtime: python3.12
+      Handler: app.lambda_handler
+      CodeUri: functions/matching/
+      Timeout: 10
+      MemorySize: 128
+      Events:
+        MatchingApi:
+          Type: Api
+          Properties:
+            Path: /match
+            Method: post
+
+Outputs:
+  MatchingFunctionArn:
+    Description: BlanketRun Matching Lambda ARN
+    Value: !GetAtt MatchingFunction.Arn

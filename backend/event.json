@@ -1,0 +1,11 @@
+{
+    "donation": {
+        "item": "Blankets",
+        "quantity": 30
+    },
+    "request": {
+        "item": "Blankets",
+        "quantity": 20,
+        "priority": "Urgent"
+    }
+}
